@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Habitlytics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="logo">
+    Habit<span>lytics</span>
+  </div>
+
+
+
+<header class="topbar">
+  
+  <button id="prevWeek">←</button>
+  
+
+  <div id="weekLabel"></div>
+  <button id="nextWeek">→</button>
+</header>
+
+<!-- TOP -->
+<section class="grid-2">
+  <div class="card">
+    
+    <h3>Analytics</h3>
+
+    <div class="charts-row">
+      <canvas id="weekChart"></canvas>
+      <canvas id="monthChart"></canvas>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h3>Biggest win this week Reflection</h3>
+    <input id="weeklyFocus" placeholder="positive recall without ego" />
+    <h3>One thing I failed at</h3>
+    <input id="weeklyFocus" placeholder="Builds self-awareness" />
+
+    <h3 style="margin-top:12px">Weekly To-Do</h3>
+    <div id="todoList"></div>
+    <button id="addTodo" class="ss">+ Add To-Do</button>
+  </div>
+</section>
+
+<!-- TIMETABLE -->
+
+<div class="timetable-scroll">
+  <section class="card weekly-table timetable-scroll">
+  <h3>Weekly Timetable</h3>
+  <table class="weekly-table">
+    <thead id="tableHead"></thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+  <button id="addSlot">+ Add Slot (This Week)</button>
+  <button id="addSlotAll">🔁 Add Slot (All Weeks)</button>
+
+</section>
+
+</div>
+
+
+
+<!-- NOTES -->
+<section class="card">
+  <h3>Daily Notes</h3>
+  <div id="notes" class="notes-grid"></div>
+</section>
+
+
+<div class="habit">
+  <div class="habit-box">
+
+  <div class="habit-left">
+    <div class="habit-header">DAILY HABITS</div>
+
+    <div class="habit-item" contenteditable>Wake up at 6 AM ⏰</div>
+    <div class="habit-item" contenteditable>No Snoozing 🚫</div>
+    <div class="habit-item" contenteditable>Drink 3L Water 💧</div>
+    <div class="habit-item" contenteditable>Gym Workout 🏋️</div>
+    <div class="habit-item" contenteditable>Read 10 Pages 📘</div>
+    <div class="habit-item" contenteditable>Meditation 🧘</div>
+  </div>
+  <!-- WEEKLY TIME AUDIT -->
+<div class="habit-box time-audit-box">
+
+  <div class="habit-header">WEEKLY TIME AUDIT</div>
+
+  <div class="audit-grid">
+    <div class="audit-day">
+      <div class="donut-placeholder">
+  <svg class="donut-labels" viewBox="0 0 110 110">
+    <defs>
+      <path id="sleepPath" d="M55,55 m0,-46 a46,46 0 1,1 -0.01,0"/>
+      <path id="studyPath" d="M55,55 m0,-46 a46,46 0 1,1 -0.01,0"/>
+    </defs>
+    <text class="sleep-text">
+      <textPath href="#sleepPath"></textPath>
+    </text>
+    <text class="study-text">
+      <textPath href="#studyPath"></textPath>
+    </text>
+  </svg>
+</div>
+      <span>Mon</span>
+    </div>
+    <div class="audit-day">
+      <div class="donut-placeholder">
+  <svg class="donut-labels" viewBox="0 0 110 110">
+    <defs>
+      <path id="sleepPath" d="M55,55 m0,-46 a46,46 0 1,1 -0.01,0"/>
+      <path id="studyPath" d="M55,55 m0,-46 a46,46 0 1,1 -0.01,0"/>
+    </defs>
+    <text class="sleep-text">
+      <textPath href="#sleepPath"></textPath>
+    </text>
+    <text class="study-text">
+      <textPath href="#studyPath"></textPath>
+    </text>
+  </svg>
+</div>
+      <span>Tue</span>
+    </div>
+    <div class="audit-day">
+      <div class="donut-placeholder">
+  <svg class="donut-labels" viewBox="0 0 110 110">
+    <defs>
+      <path id="sleepPath" d="M55,55 m0,-46 a46,46 0 1,1 -0.01,0"/>
+      <path id="studyPath" d="M55,55 m0,-46 a46,46 0 1,1 -0.01,0"/>
+    </defs>
+    <text class="sleep-text">
+      <textPath href="#sleepPath"></textPath>
+    </text>
+    <text class="study-text">
+      <textPath href="#studyPath"></textPath>
+    </text>
+  </svg>
+</div>
+      <span>Wed</span>
+    </div>
+    <div class="audit-day">
+      <div class="donut-placeholder">
+  <svg class="donut-labels" viewBox="0 0 110 110">
+    <defs>
+      <path id="sleepPath" d="M55,55 m0,-46 a46,46 0 1,1 -0.01,0"/>
+      <path id="studyPath" d="M55,55 m0,-46 a46,46 0 1,1 -0.01,0"/>
+    </defs>
+    <text class="sleep-text">
+      <textPath href="#sleepPath"></textPath>
+    </text>
+    <text class="study-text">
+      <textPath href="#studyPath"></textPath>
+    </text>
+  </svg>
+</div>
+      <span>Thu</span>
+    </div>
+    <div class="audit-day">
+      <div class="donut-placeholder">
+  <svg class="donut-labels" viewBox="0 0 110 110">
+    <defs>
+      <path id="sleepPath" d="M55,55 m0,-46 a46,46 0 1,1 -0.01,0"/>
+      <path id="studyPath" d="M55,55 m0,-46 a46,46 0 1,1 -0.01,0"/>
+    </defs>
+    <text class="sleep-text">
+      <textPath href="#sleepPath"></textPath>
+    </text>
+    <text class="study-text">
+      <textPath href="#studyPath"></textPath>
+    </text>
+  </svg>
+</div>
+      <span>Fri</span>
+    </div>
+    <div class="audit-day">
+      <div class="donut-placeholder">
+  <svg class="donut-labels" viewBox="0 0 110 110">
+    <defs>
+      <path id="sleepPath" d="M55,55 m0,-46 a46,46 0 1,1 -0.01,0"/>
+      <path id="studyPath" d="M55,55 m0,-46 a46,46 0 1,1 -0.01,0"/>
+    </defs>
+    <text class="sleep-text">
+      <textPath href="#sleepPath"></textPath>
+    </text>
+    <text class="study-text">
+      <textPath href="#studyPath"></textPath>
+    </text>
+  </svg>
+</div>
+      <span>Sat</span>
+    </div>
+    <div class="audit-day">
+      <div class="donut-placeholder">
+  <svg class="donut-labels" viewBox="0 0 110 110">
+    <defs>
+      <path id="sleepPath" d="M55,55 m0,-46 a46,46 0 1,1 -0.01,0"/>
+      <path id="studyPath" d="M55,55 m0,-46 a46,46 0 1,1 -0.01,0"/>
+    </defs>
+    <text class="sleep-text">
+      <textPath href="#sleepPath"></textPath>
+    </text>
+    <text class="study-text">
+      <textPath href="#studyPath"></textPath>
+    </text>
+  </svg>
+</div>
+      <span>Sun</span>
+    </div>
+  </div>
+
+</div>
+
+  
+
+  
+
+   
+
+</div>
+
+  <!-- DESTROY HABIT -->
+  <section class="card">
+    <h3>  Time Waste</h3>
+    <div id="mobileInputs" class="notes-grid"></div>
+    <div id="mobileCompare" class="compare"></div>
+  </section>
+</div>
+<!-- ===== Time Audit Modal ===== -->
+<div id="auditModal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Daily Time Audit</h3>
+
+    <label>
+      Sleep (hours)
+      <input type="number" id="sleepInput" min="0" max="24">
+    </label>
+
+    <label>
+      Study (hours)
+      <input type="number" id="studyInput" min="0" max="24">
+    </label>
+
+    <div class="modal-actions">
+      <button id="auditCancel">Cancel</button>
+      <button id="auditSave">Save</button>
+    </div>
+  </div>
+</div>
+<!-- ===== Add Slot (All Weeks) Modal ===== -->
+<div id="slotModal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Add Slot (All Weeks)</h3>
+
+    <label>
+      Time
+      <input type="text" id="slotTimeInput" placeholder="e.g. 5–6 AM">
+    </label>
+
+    <label>
+      Activity
+      <input type="text" id="slotActivityInput" placeholder="e.g. Gym">
+    </label>
+
+    <div class="modal-actions">
+      <button id="slotCancel">Cancel</button>
+      <button id="slotSave">Add</button>
+    </div>
+  </div>
+</div>
+
+
+<script src="./script.js"></script>
+<script src="./time-audit.js"></script>
+
+
+</body>
+</html>
