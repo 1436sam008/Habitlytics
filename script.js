@@ -24,7 +24,10 @@ let data = JSON.parse(localStorage.getItem("lifeSupremeStable")) || {
 function ensureWeek(key = weekKey()) {
   if (!data.weeks[key]) {
     data.weeks[key] = {
-      slots: [],
+      // 🔴 APPLY GLOBAL TEMPLATE HERE
+      slots: data.slotTemplate
+        ? data.slotTemplate.map(s => JSON.parse(JSON.stringify(s)))
+        : [],
       notes: Array(7).fill(""),
       todos: [],
       focus: "",
@@ -115,16 +118,13 @@ slotSave.onclick = () => {
     days: [0,0,0,0,0,0,0]
   };
 
-  // add to all existing weeks
+  // 1️⃣ ensure current week exists FIRST
+  ensureWeek();
+
+  // 2️⃣ add slot to ALL weeks (including current)
   Object.keys(data.weeks).forEach(k => {
     data.weeks[k].slots.push(JSON.parse(JSON.stringify(template)));
   });
-
-  // ensure current week exists
-  ensureWeek();
-  if (Object.keys(data.weeks).length === 1) {
-    data.weeks[weekKey()].slots.push(JSON.parse(JSON.stringify(template)));
-  }
 
   save();
   render();
@@ -308,3 +308,4 @@ function updateCharts() {
 
 /* ================= START ================= */
 render();
+
